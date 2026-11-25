@@ -1,0 +1,431 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --background: #ffffff;
+  --surface: #fafafa;
+  --foreground: #171717;
+  --muted: #737373;
+  --hairline: rgba(23, 23, 23, 0.1);
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.dark {
+  --background: #050507;
+  --surface: #0c0c10;
+  --foreground: #f5f5f4;
+  --muted: #a8a29e;
+  --hairline: rgba(245, 245, 244, 0.12);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Left-to-right sweep fill hover */
+.sweep-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 0.25rem 0.4rem;
+  transition: color 0.25s var(--ease-out-expo);
+}
+
+.sweep-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: #171717;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.32s var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.dark .sweep-btn::after {
+  background-color: #f5f5f4;
+}
+
+.sweep-btn:hover::after,
+.sweep-btn[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+.sweep-btn:hover,
+.sweep-btn[data-active="true"] {
+  color: #ffffff;
+}
+
+.dark .sweep-btn:hover,
+.dark .sweep-btn[data-active="true"] {
+  color: #171717;
+}
+
+.sweep-btn > span {
+  position: relative;
+  z-index: 1;
+}
+
+/* Smooth hover music wave animation */
+@keyframes eqPulse {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: eqPulse 0.75s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* 3D Parallax Poster Stage inside InfiniteDraggableGrid */
+.grid-3d-stage {
+  perspective: 960px;
+}
+
+.grid-3d-card {
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) scale3d(var(--card-scale, 1), var(--card-scale, 1), 1);
+  transition: transform 420ms var(--ease-out-expo), box-shadow 420ms var(--ease-out-expo), border-color 220ms ease;
+  backface-visibility: hidden;
+}
+
+.grid-3d-card[data-tilting="true"] {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 90ms linear, box-shadow 220ms ease, border-color 220ms ease;
+  box-shadow:
+    0 24px 48px -12px rgba(0, 0, 0, 0.58),
+    0 0 0 1px rgba(253, 164, 175, 0.24);
+}
+
+.grid-3d-poster {
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.06);
+  transition: transform 420ms var(--ease-out-expo);
+  backface-visibility: hidden;
+}
+
+.grid-3d-card[data-tilting="true"] .grid-3d-poster {
+  will-change: transform;
+  transition: transform 90ms linear;
+}
+
+.grid-3d-caption {
+  transform: translate3d(calc(var(--px, 0px) * -0.45), calc(var(--py, 0px) * -0.45), 0);
+  transition: transform 420ms var(--ease-out-expo), opacity 200ms ease;
+}
+
+.grid-3d-card[data-tilting="true"] .grid-3d-caption {
+  will-change: transform, opacity;
+  transition: transform 90ms linear, opacity 200ms ease;
+}
+
+.grid-3d-sheen {
+  background: radial-gradient(
+    circle 170px at var(--gx, 50%) var(--gy, 50%),
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.06) 38%,
+    transparent 72%
+  );
+  opacity: var(--sheen-opacity, 0);
+  transition: opacity 280ms ease;
+}
+
+/* Smooth Archive Room Navigation Fade-In */
+@keyframes roomFadeIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.room-enter {
+  animation: roomFadeIn 320ms var(--ease-out-expo) both;
+}
+
+@keyframes backdropFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.backdrop-enter {
+  animation: backdropFade 200ms ease-out both;
+}
+
+@keyframes modalReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.modal-panel-enter {
+  animation: modalReveal 280ms var(--ease-out-expo) both;
+}
+
+@keyframes drawerSlideIn {
+  from {
+    opacity: 0;
+    transform: translate3d(24px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.drawer-slide-enter {
+  animation: drawerSlideIn 280ms var(--ease-out-expo) both;
+}
+
+/* Chrome Metallic Typography & 35mm Contact Sheet Stage */
+.chrome-display-text {
+  background: linear-gradient(180deg, #18181b 0%, #3f3f46 58%, #71717a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .chrome-display-text {
+  background: linear-gradient(180deg, #ffffff 0%, #e4e4e7 48%, #71717a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.chrome-sprocket-track {
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0px,
+    transparent 8px,
+    rgba(24, 24, 27, 0.24) 8px,
+    rgba(24, 24, 27, 0.24) 20px,
+    transparent 20px,
+    transparent 32px
+  );
+  background-size: 32px 11px;
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
+.dark .chrome-sprocket-track {
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0px,
+    transparent 8px,
+    rgba(244, 244, 245, 0.22) 8px,
+    rgba(244, 244, 245, 0.22) 20px,
+    transparent 20px,
+    transparent 32px
+  );
+}
+
+.film-sprocket-row {
+  background-image: radial-gradient(
+    ellipse 6px 4.5px at 50% 50%,
+    rgba(255, 255, 255, 0.85) 68%,
+    transparent 74%
+  );
+  background-size: 26px 14px;
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
+.dark .film-sprocket-row {
+  background-image: radial-gradient(
+    ellipse 6px 4.5px at 50% 50%,
+    rgba(24, 24, 27, 0.95) 68%,
+    rgba(255, 255, 255, 0.16) 72%,
+    transparent 78%
+  );
+}
+
+.light-table-surface {
+  background-image:
+    linear-gradient(to right, rgba(23, 23, 23, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 23, 23, 0.055) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.dark .light-table-surface {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.stock-silver-bw {
+  filter: grayscale(100%) contrast(1.16) brightness(0.98);
+}
+
+.stock-500t {
+  filter: contrast(1.06) saturate(1.04);
+}
+
+.stock-250d {
+  filter: sepia(0.14) contrast(1.04) saturate(1.1);
+}
+
+/* Vintage 35mm Projector Dust & Vertical Hairline Scratches Overlay */
+@keyframes filmScratchJitter {
+  0% {
+    transform: translate3d(-4%, 0, 0);
+    opacity: 0.22;
+  }
+  17% {
+    transform: translate3d(7%, 0, 0);
+    opacity: 0.55;
+  }
+  33% {
+    transform: translate3d(-2%, 0, 0);
+    opacity: 0.14;
+  }
+  52% {
+    transform: translate3d(11%, 0, 0);
+    opacity: 0.62;
+  }
+  71% {
+    transform: translate3d(-8%, 0, 0);
+    opacity: 0.28;
+  }
+  88% {
+    transform: translate3d(3%, 0, 0);
+    opacity: 0.48;
+  }
+  100% {
+    transform: translate3d(-4%, 0, 0);
+    opacity: 0.22;
+  }
+}
+
+@keyframes filmDustFlicker {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.35;
+  }
+  20% {
+    transform: translate3d(-3%, 4%, 0);
+    opacity: 0.68;
+  }
+  40% {
+    transform: translate3d(5%, -6%, 0);
+    opacity: 0.25;
+  }
+  60% {
+    transform: translate3d(-6%, -2%, 0);
+    opacity: 0.72;
+  }
+  80% {
+    transform: translate3d(4%, 5%, 0);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.35;
+  }
+}
+
+.film-scratches-layer {
+  background-image:
+    linear-gradient(90deg, transparent 0 11%, rgba(23, 23, 23, 0.22) 11.1%, transparent 11.35% 37%, rgba(23, 23, 23, 0.18) 37.1%, transparent 37.3% 68%, rgba(23, 23, 23, 0.24) 68.1%, transparent 68.35% 89%, rgba(23, 23, 23, 0.16) 89.1%, transparent 89.25% 100%);
+  animation: filmScratchJitter 0.9s steps(1, end) infinite;
+}
+
+.film-scratches-layer--viewfinder {
+  background-image:
+    linear-gradient(90deg, transparent 0 9%, rgba(255, 255, 255, 0.28) 9.1%, transparent 9.3% 29%, rgba(255, 248, 225, 0.22) 29.1%, transparent 29.35% 58%, rgba(255, 255, 255, 0.3) 58.1%, transparent 58.3% 83%, rgba(255, 248, 225, 0.2) 83.1%, transparent 83.25% 100%);
+  animation: filmScratchJitter 0.42s steps(1, end) infinite;
+}
+
+.film-dust-layer {
+  background-image:
+    radial-gradient(circle 1px at 14% 22%, rgba(23, 23, 23, 0.32) 0, transparent 100%),
+    radial-gradient(circle 1.3px at 42% 68%, rgba(23, 23, 23, 0.26) 0, transparent 100%),
+    radial-gradient(circle 0.9px at 73% 31%, rgba(23, 23, 23, 0.3) 0, transparent 100%),
+    radial-gradient(circle 1.2px at 87% 79%, rgba(23, 23, 23, 0.24) 0, transparent 100%),
+    radial-gradient(circle 1px at 28% 84%, rgba(23, 23, 23, 0.28) 0, transparent 100%),
+    radial-gradient(circle 1.1px at 61% 14%, rgba(23, 23, 23, 0.25) 0, transparent 100%);
+  background-size: 320px 260px;
+  animation: filmDustFlicker 0.65s steps(1, end) infinite;
+}
+
+.film-dust-layer--viewfinder {
+  background-image:
+    radial-gradient(circle 1.2px at 16% 24%, rgba(255, 255, 255, 0.48) 0, transparent 100%),
+    radial-gradient(circle 1.5px at 44% 66%, rgba(255, 245, 215, 0.38) 0, transparent 100%),
+    radial-gradient(circle 1px at 72% 33%, rgba(255, 255, 255, 0.45) 0, transparent 100%),
+    radial-gradient(circle 1.4px at 85% 76%, rgba(255, 255, 255, 0.34) 0, transparent 100%),
+    radial-gradient(circle 1.1px at 26% 81%, rgba(255, 245, 215, 0.4) 0, transparent 100%),
+    radial-gradient(circle 1.2px at 59% 16%, rgba(255, 255, 255, 0.38) 0, transparent 100%);
+  background-size: 260px 220px;
+  animation: filmDustFlicker 0.34s steps(1, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .eq-bar {
+    animation: none;
+    transform: scaleY(0.65);
+  }
+  .sweep-btn::after {
+    transition: none;
+  }
+  .room-enter,
+  .backdrop-enter,
+  .modal-panel-enter,
+  .drawer-slide-enter,
+  .film-scratches-layer,
+  .film-scratches-layer--viewfinder,
+  .film-dust-layer,
+  .film-dust-layer--viewfinder {
+    animation: none !important;
+  }
+  .grid-3d-card,
+  .grid-3d-poster,
+  .grid-3d-caption {
+    transition: none !important;
+    transform: none !important;
+  }
+  .grid-3d-sheen {
+    transition: none !important;
+    opacity: 0 !important;
+  }
+}

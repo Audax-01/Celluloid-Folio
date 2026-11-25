@@ -1,0 +1,6 @@
+{
+  "name": "Celluloid Folio",
+  "description": "An illustrated archive of cinema and television featuring cast dossiers, box office ledgers, director filmographies, upcoming releases, and interactive hover soundscapes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
