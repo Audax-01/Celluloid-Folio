@@ -18,50 +18,9 @@ A dark-gallery cinema and television archive cataloging **250 curated films and 
 - **Dossiers, Filmographies & Slate & Ledger**: Principal cast notes, critic consensus, personal persisted ratings/notes, clickable director and actor filmographies, 2026–2027 upcoming calendar alerts, interactive Budget vs. Box Office scatter plot, and Double Feature salon.
 - **Keyboard Shortcuts**: `1–5` switch rooms, `/` search, `M` mute/unmute, `R` surprise pick, `?` shortcuts modal, `Esc` close.
 
-## Run Locally
 
-### Option A: Frontend Dev Mode (Hot-Reload, Port 3000)
 
 ```bash
 npm install
 npm run dev
 ```
-
-Open `http://localhost:3000`. (Reviews, watchlist, and release alerts work offline via `localStorage` automatically.)
-
-### Option B: Full Stack with Python FastAPI + SQLite (Port 8000)
-
-```bash
-# 1. Build frontend production bundle
-npm install
-npm run build
-
-# 2. Start Python backend (auto-creates & seeds SQLite with 250 works from seed_data.json)
-cd python_backend
-python3 -m venv .venv
-source .venv/bin/activate   # On Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-uvicorn app:app --host 0.0.0.0 --port 8000
-```
-
-Or run the zero-dependency Python 3.11+ standard-library server directly:
-
-```bash
-npm run build
-python3 python_backend/stdlib_server.py
-```
-
-Open `http://localhost:8000`.
-
-## Uploading to GitHub
-
-1. Initialize Git (if needed) and push:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit: Celluloid Folio 250-title cinema archive"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/<your-repo>.git
-   git push -u origin main
-   ```
-2. `.gitignore` excludes `node_modules/`, `dist/`, `.venv/`, `__pycache__/`, and local `.db`/`.env` files while committing `python_backend/seed_data.json` so anyone cloning the repo auto-generates the full 250-work SQLite database on first launch.
